@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloseLayers - Basic Example</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        .controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .controls button {
+            display: block;
+            width: 40px;
+            height: 40px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 4px;
+        }
+        .controls button:hover {
+            background: #f0f0f0;
+        }
+        .info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container">
+        <div class="controls">
+            <button id="zoom-in" title="Zoom In">+</button>
+            <button id="zoom-out" title="Zoom Out">−</button>
+        </div>
+        <div class="info">
+            <div>Zoom Level: <span id="zoom-level">16</span></div>
+            <div>Drag to pan the map</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { Map, TileLayer, OSMSource } from './src/index.ts';
+
+        // Create a tile layer with OSM source
+        const osmLayer = new TileLayer({
+            source: new OSMSource()
+        });
+
+        // Create the map
+        const map = new Map({
+            target: 'map-container',
+            view: {
+                center: { lat: 37.5529, lon: 127.0140 }, // Seoul
+                zoom: 16,
+                minZoom: 0,
+                maxZoom: 19
+            },
+            layers: [osmLayer]
+        });
+
+        // Zoom controls
+        const zoomInBtn = document.getElementById('zoom-in');
+        const zoomOutBtn = document.getElementById('zoom-out');
+        const zoomLevelSpan = document.getElementById('zoom-level');
+
+        zoomInBtn.addEventListener('click', () => {
+            const currentZoom = map.getZoom();
+            map.setZoom(currentZoom + 1);
+            zoomLevelSpan.textContent = map.getZoom();
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            const currentZoom = map.getZoom();
+            map.setZoom(currentZoom - 1);
+            zoomLevelSpan.textContent = map.getZoom();
+        });
+
+        // Update zoom level display on zoom change
+        console.log('CloseLayers Map initialized!');
+    </script>
+</body>
+</html>

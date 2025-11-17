@@ -2,9 +2,15 @@
   "name": "close-layers",
   "version": "1.0.0",
   "description": "An imitation project of openlayers for educational purposes",
-  "main": "index.js",
+  "type": "module",
+  "main": "dist/closelayers.js",
+  "module": "dist/closelayers.es.js",
+  "types": "dist/index.d.ts",
   "scripts": {
-    "test": "test"
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -12,7 +18,9 @@
   },
   "keywords": [
     "map",
-    "simple-feature"
+    "simple-feature",
+    "openlayers",
+    "typescript"
   ],
   "author": "Hyeonuk",
   "license": "ISC",
@@ -24,10 +32,13 @@
     "@babel/cli": "^7.14.3",
     "@babel/core": "^7.14.3",
     "@babel/preset-env": "^7.14.4",
+    "@types/node": "^20.10.0",
     "eslint": "^7.27.0",
     "eslint-config-airbnb-base": "^14.2.1",
     "eslint-plugin-import": "^2.23.4",
-    "jest": "^26.6.3"
+    "jest": "^26.6.3",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
   },
   "dependencies": {
     "@babel/polyfill": "^7.12.1"
